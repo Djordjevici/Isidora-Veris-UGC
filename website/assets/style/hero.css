@@ -100,7 +100,7 @@ body {
     font-family: CormorantGaramond, serif;
     font-size: clamp(8.5pt, 2.5vw, 10pt);
     letter-spacing: clamp(1px, 0.8vw, 3px);
-    color: #7b6853;
+    color: #5e4c3a;
     margin-top: 14px;
     text-align: center;
 }
@@ -149,7 +149,7 @@ body {
 .hero_benefit .benefit_desc {
     font-family: CormorantGaramond, serif;
     font-size: clamp(10pt, 2.8vw, 11pt);
-    color: #7b6853;
+    color: #5e4c3a;
     margin-top: 2px;
     line-height: 1.3;
 }
@@ -186,7 +186,7 @@ body {
     font-size: clamp(9pt, 2.8vw, 10.5pt);
     letter-spacing: 2px;
     color: #fff;
-    background-color: #d4bdad;
+    background-color: #7a5a4d;
     padding: 12px clamp(20px, 5vw, 30px);
     border-radius: 4px;
     text-decoration: none;
@@ -194,7 +194,7 @@ body {
 }
 
 .hero_cta_box .cta_button:hover {
-    background-color: #3e2f1b;
+    background-color: #4a352c;
     transform: translateY(-1px);
 }
 
@@ -391,7 +391,7 @@ body {
 .clients_badge .badge_number {
     font-family: TheSeasonsBold, serif;
     font-size: 1.2em;
-    color: #fff;
+    color: #3a2a18;
     line-height: 1;
 }
 
@@ -399,7 +399,8 @@ body {
     font-family: CormorantGaramond, serif;
     font-size: 0.8em;
     letter-spacing: 0.5px;
-    color: #fff;
+    color: #3a2a18;
+    font-weight: 600;
     line-height: 1.2;
     margin-top: 2px;
 }
