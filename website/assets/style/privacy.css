@@ -1,5 +1,5 @@
 /* =========================================================
-   POLITIKA PRIVATNOSTI (privatnost.html)
+   POLITIKA PRIVATNOSTI (privatnost.html) i STRANICA ZAHVALNOSTI (hvala.html)
    Isti brend fontovi i boje kao glavni sajt.
    ========================================================= */
 
@@ -8,11 +8,16 @@
     --pv-card: #f4eade;
     --pv-text: #3a2a18;
     --pv-soft: #745852;
+    --pv-accent: #d6bdae;
     --pv-line: #e3d3c2;
 }
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body.privacy_page {
@@ -24,15 +29,19 @@ body.privacy_page {
     line-height: 1.7;
 }
 
+/* ---------- Gornja traka ---------- */
 .privacy_top {
     background: var(--pv-card);
     border-bottom: 1px solid var(--pv-line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
 }
 
 .privacy_top_inner {
-    max-width: 860px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 18px 20px;
+    padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -61,10 +70,240 @@ body.privacy_page {
     border-bottom-color: var(--pv-soft);
 }
 
+/* ---------- Naslovni deo politike ---------- */
+.pv_hero {
+    background: var(--pv-card);
+    border-bottom: 1px solid var(--pv-line);
+    padding: 44px 0 40px;
+}
+
+.pv_hero_inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.pv_kicker {
+    margin: 0 0 4px;
+    font-family: RomateHood, cursive;
+    font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem);
+    color: var(--pv-soft);
+    line-height: 1.1;
+}
+
+.pv_hero h1 {
+    font-family: TheSeasonsBold, serif;
+    font-weight: 400;
+    font-size: clamp(2.1rem, 1.5rem + 3vw, 3.4rem);
+    line-height: 1.1;
+    margin: 0 0 14px;
+}
+
+.pv_updated {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--pv-line);
+    color: var(--pv-soft);
+    font-size: 0.95rem;
+}
+
+.pv_intro {
+    max-width: 760px;
+    margin: 0;
+}
+
+/* ---------- Raspored: sadrzaj + kartice ---------- */
+.pv_layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 70px;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+.pv_toc {
+    background: #fff;
+    border: 1px solid var(--pv-line);
+    border-radius: 16px;
+    padding: 16px 18px;
+}
+
+.pv_toc_title {
+    margin: 0 0 8px;
+    font-family: TheSeasonsBold, serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    color: var(--pv-soft);
+}
+
+.pv_toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.pv_toc li {
+    flex: 0 0 auto;
+}
+
+.pv_toc a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--pv-line);
+    background: var(--pv-bg);
+    color: var(--pv-text);
+    text-decoration: none;
+    font-size: 1rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.pv_toc a span {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--pv-accent);
+    color: var(--pv-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.pv_toc a:hover,
+.pv_toc a:focus-visible {
+    background: var(--pv-card);
+    border-color: var(--pv-accent);
+}
+
+.pv_content {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+
+.pv_card {
+    background: #fff;
+    border: 1px solid var(--pv-line);
+    border-radius: 18px;
+    padding: 22px 22px 14px;
+    scroll-margin-top: 90px;
+}
+
+.pv_card h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 12px;
+    font-family: TheSeasonsBold, serif;
+    font-weight: 400;
+    font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
+    line-height: 1.25;
+    color: var(--pv-text);
+}
+
+.pv_num {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--pv-card);
+    border: 1px solid var(--pv-accent);
+    color: var(--pv-soft);
+    font-size: 1.05rem;
+}
+
+.pv_card p {
+    margin: 0 0 14px;
+}
+
+.pv_card ul {
+    margin: 0 0 14px;
+    padding-left: 1.3em;
+}
+
+.pv_card li {
+    margin-bottom: 6px;
+}
+
+.pv_card a {
+    color: var(--pv-soft);
+    text-underline-offset: 3px;
+}
+
+.pv_card a:hover,
+.pv_card a:focus-visible {
+    color: var(--pv-text);
+}
+
+.pv_card .privacy_box {
+    background: var(--pv-card);
+    border: 1px solid var(--pv-line);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 0 0 14px;
+}
+
+.pv_card .privacy_box p {
+    margin: 0 0 4px;
+}
+
+.pv_card .privacy_box p:last-child {
+    margin-bottom: 0;
+}
+
+@media (min-width: 900px) {
+    .pv_layout {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 32px;
+        padding-top: 36px;
+    }
+
+    .pv_toc {
+        position: sticky;
+        top: 84px;
+    }
+
+    .pv_toc ol {
+        flex-direction: column;
+        gap: 2px;
+        overflow: visible;
+    }
+
+    .pv_toc a {
+        border: 0;
+        background: none;
+        border-radius: 10px;
+        white-space: normal;
+        padding: 6px 8px;
+    }
+
+    .pv_card {
+        padding: 28px 32px 18px;
+    }
+}
+
+/* ---------- Stranica zahvalnosti (hvala.html) ---------- */
 .privacy_main {
     max-width: 860px;
     margin: 0 auto;
-    padding: 40px 20px 70px;
+    padding: 56px 20px 80px;
 }
 
 .privacy_main h1 {
@@ -73,34 +312,10 @@ body.privacy_page {
     font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
     line-height: 1.15;
     margin: 0 0 8px;
-    color: var(--pv-text);
-}
-
-.privacy_updated {
-    margin: 0 0 28px;
-    color: var(--pv-soft);
-    font-style: italic;
-}
-
-.privacy_main h2 {
-    font-family: TheSeasonsBold, serif;
-    font-weight: 400;
-    font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
-    margin: 38px 0 8px;
-    color: var(--pv-soft);
 }
 
 .privacy_main p {
     margin: 0 0 14px;
-}
-
-.privacy_main ul {
-    margin: 0 0 14px;
-    padding-left: 1.3em;
-}
-
-.privacy_main li {
-    margin-bottom: 6px;
 }
 
 .privacy_main a {
@@ -108,52 +323,6 @@ body.privacy_page {
     text-underline-offset: 3px;
 }
 
-.privacy_main a:hover,
-.privacy_main a:focus-visible {
-    color: var(--pv-text);
-}
-
-.privacy_box {
-    background: var(--pv-card);
-    border: 1px solid var(--pv-line);
-    border-radius: 14px;
-    padding: 18px 22px;
-    margin: 0 0 14px;
-}
-
-.privacy_box p {
-    margin: 0 0 4px;
-}
-
-.privacy_box p:last-child {
-    margin-bottom: 0;
-}
-
-.privacy_footer {
-    border-top: 1px solid var(--pv-line);
-    padding: 22px 20px;
-    text-align: center;
-    color: var(--pv-soft);
-    font-size: 1rem;
-}
-
-.privacy_cookies {
-    display: block;
-    margin: 6px auto 0;
-    padding: 0;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    font: inherit;
-    color: var(--pv-soft);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-.privacy_cookies[hidden] {
-    display: none;
-}
-
-/* ===== Stranica zahvalnosti (hvala.html) ===== */
 .thanks_main {
     text-align: center;
 }
@@ -170,7 +339,7 @@ body.privacy_page {
     margin-top: 28px;
 }
 
-.thanks_btn {
+.privacy_main a.thanks_btn {
     display: inline-block;
     padding: 11px 26px;
     border-radius: 999px;
@@ -182,34 +351,21 @@ body.privacy_page {
     transition: background 0.2s, color 0.2s;
 }
 
-.thanks_btn:hover,
-.thanks_btn:focus-visible {
+.privacy_main a.thanks_btn:hover,
+.privacy_main a.thanks_btn:focus-visible {
     background: var(--pv-text);
     border-color: var(--pv-text);
-}
-
-.thanks_btn_alt {
-    background: transparent;
-    color: var(--pv-soft);
-}
-
-.thanks_btn_alt:hover,
-.thanks_btn_alt:focus-visible {
-    background: var(--pv-soft);
-    border-color: var(--pv-soft);
     color: #fff;
-}
-
-.privacy_main a.thanks_btn {
-    color: #fff;
-    text-decoration: none;
 }
 
 .privacy_main a.thanks_btn_alt {
+    background: transparent;
     color: var(--pv-soft);
 }
 
 .privacy_main a.thanks_btn_alt:hover,
 .privacy_main a.thanks_btn_alt:focus-visible {
+    background: var(--pv-soft);
+    border-color: var(--pv-soft);
     color: #fff;
 }

@@ -1,0 +1,123 @@
+/* =========================================================
+   FUTER SAJTA (zamenjuje stari "credits" bar)
+   Koristi se na index.html, privatnost.html i hvala.html.
+   Na pocetnoj ima i klasu .credits, jer footer.css na nju
+   "sedi" slikom devojke (z-index / uvlacenje slike).
+   ========================================================= */
+
+.site_footer {
+    background: #7b6b61;
+    color: #fff;
+    padding: 44px 20px 22px;
+    font-family: CormorantGaramond, Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.site_footer_inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 24px;
+}
+
+.site_footer_brand {
+    grid-column: 1 / -1;
+}
+
+.site_footer_logo {
+    margin: 0;
+    font-family: TheSeasonsBold, serif;
+    font-size: 1.7rem;
+    letter-spacing: 3px;
+}
+
+.site_footer_tag {
+    margin: 4px 0 0;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.site_footer h2 {
+    margin: 0 0 12px;
+    font-family: TheSeasonsBold, serif;
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ead9ca;
+}
+
+.site_footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site_footer li {
+    margin: 0 0 7px;
+}
+
+.site_footer a,
+.site_footer button.site_footer_cookies {
+    color: #fff;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.site_footer a:hover,
+.site_footer a:focus-visible,
+.site_footer button.site_footer_cookies:hover,
+.site_footer button.site_footer_cookies:focus-visible {
+    border-bottom-color: #fff;
+}
+
+.site_footer button.site_footer_cookies[hidden] {
+    display: none;
+}
+
+.site_footer_bottom {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    font-size: 0.95rem;
+}
+
+.site_footer_bottom a.credits_mail {
+    opacity: 0.9;
+}
+
+@media (min-width: 768px) {
+    .site_footer {
+        padding: 56px 32px 26px;
+    }
+
+    .site_footer_inner {
+        grid-template-columns: 1.3fr 1fr 1fr 1fr;
+        gap: 36px;
+    }
+
+    .site_footer_brand {
+        grid-column: auto;
+    }
+}
+
+/* Na pocetnoj devojka sedi na desnoj ivici futera: ostavi joj mesto */
+@media (min-width: 1024px) {
+    .site_footer.credits .site_footer_inner,
+    .site_footer.credits .site_footer_bottom {
+        padding-right: 220px;
+    }
+}
