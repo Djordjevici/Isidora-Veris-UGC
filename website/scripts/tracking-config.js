@@ -17,3 +17,13 @@ window.SV_TRACKING = {
     ga4Id: 'G-Q7H3MM9FSP',
     clarityId: ''
 };
+
+// Rokovi u sekciji „Kako teče saradnja“. Prazno polje se ne prikazuje na sajtu.
+// Primer: 'rok-scenarija': 'Scenario u roku od 3 radna dana'
+window.SV_DEADLINES = {
+  'rok-odgovora': '',
+  'rok-dogovora': '',
+  'rok-scenarija': '',
+  'rok-produkcije': '',
+  'rok-korekcija': ''
+};

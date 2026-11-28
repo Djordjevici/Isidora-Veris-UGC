@@ -1,0 +1,12 @@
+.process{padding:60px 20px 50px;max-width:1240px;margin:0 auto;text-align:center}
+.process .title{font-size:36pt;font-family:RomateHood;font-weight:600;color:#57432a;line-height:1.1;margin:0 0 4px}
+.process .title::after{content:"";display:block;width:100px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,#c4a57a,transparent)}
+.process_sub{font-family:CormorantGaramond,serif;font-size:1.15em;color:#7b6b61;margin:20px auto 36px}
+.process_list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:16px;counter-reset:none}
+.process_step{background:#fff;border:1px solid #e8ddd4;border-radius:8px;padding:26px 20px 22px;box-shadow:0 2px 14px rgba(87,67,42,.05);text-align:center}
+.process_num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#d4bdad;color:#3a2a18;font-family:TheSeasonsBold,serif;font-size:1.2rem;margin-bottom:10px}
+.process_step h3{font-family:TheSeasonsBold,serif;font-size:1.25rem;color:#57432a;margin:0 0 8px}
+.process_step p{font-family:CormorantGaramond,serif;font-size:1.08rem;line-height:1.5;color:#7b6b61;margin:0}
+.process_deadline{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:#f4eade;color:#57432a;font-size:.95rem}
+@media(min-width:700px){.process_list{grid-template-columns:repeat(3,1fr)}.process .title{font-size:42pt}}
+.process_deadline[hidden]{display:none}

@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="assets/style/slider.css"/>
     <link rel="stylesheet" href="assets/style/services.css"/>
     <link rel="stylesheet" href="assets/style/conversion.css"/>
+    <link rel="stylesheet" href="assets/style/process.css"/>
     <link rel="stylesheet" href="assets/style/clients.css"/>
     <link rel="stylesheet" href="assets/style/comments.css"/>
     <link rel="stylesheet" href="assets/style/about_me.css"/>
@@ -953,6 +954,48 @@
             </div>
         </div>
     </div>
+<!--Proces saradnje-->
+<section class="process" id="proces" aria-labelledby="process-heading">
+    <h2 class="title" id="process-heading">kako teče saradnja</h2>
+    <p class="process_sub">Od upita do prvog videa, korak po korak.</p>
+    <ol class="process_list">
+            <li class="process_step">
+                <span class="process_num">1</span>
+                <h3>Upit</h3>
+                <p>Ostaviš email u delu „Usluge“ i dobijaš detaljan opis izabranog paketa.</p>
+                <span class="process_deadline" data-field="rok-odgovora" hidden></span>
+            </li>
+            <li class="process_step">
+                <span class="process_num">2</span>
+                <h3>Dogovor</h3>
+                <p>Odgovoriš na mejl, pa zajedno dogovaramo brief, rokove i isporuku materijala.</p>
+                <span class="process_deadline" data-field="rok-dogovora" hidden></span>
+            </li>
+            <li class="process_step">
+                <span class="process_num">3</span>
+                <h3>Scenario</h3>
+                <p>Pripremam scenario i šaljem ti ga na odobrenje. Sve izmene koncepta rešavamo ovde.</p>
+                <span class="process_deadline" data-field="rok-scenarija" hidden></span>
+            </li>
+            <li class="process_step">
+                <span class="process_num">4</span>
+                <h3>Uplata</h3>
+                <p>Uz scenario stiže faktura. Produkcija kreće kad je uplata evidentirana.</p>
+            </li>
+            <li class="process_step">
+                <span class="process_num">5</span>
+                <h3>Produkcija</h3>
+                <p>Snimanje i montaža gotovog videa.</p>
+                <span class="process_deadline" data-field="rok-produkcije" hidden></span>
+            </li>
+            <li class="process_step">
+                <span class="process_num">6</span>
+                <h3>Isporuka</h3>
+                <p>Dobijaš gotov video i jednu rundu razumnih korekcija.</p>
+                <span class="process_deadline" data-field="rok-korekcija" hidden></span>
+            </li>
+    </ol>
+</section>
 <!--Rezultati-->
 <div class="clients" id="clients">
         <div class="clients_text">
@@ -1749,6 +1792,7 @@
 </div>
 
 <script src="scripts/tracking-config.js" defer></script>
+<script src="scripts/process.js" defer></script>
 <script src="scripts/consent.js" defer></script>
 <script src="scripts/events.js" defer></script>
 <script src="scripts/sticky_cta.js" defer></script>
