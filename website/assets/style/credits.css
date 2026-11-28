@@ -23,3 +23,17 @@ a.credits_mail {
 a.credits_mail:hover {
     text-decoration: underline;
 }
+
+a.credits_privacy {
+    display: block;
+    margin-top: 8px;
+    text-align: center;
+    font-family: CormorantGaramond;
+    font-size: 0.95em;
+    color: #fff;
+    text-decoration: none;
+}
+a.credits_privacy:hover,
+a.credits_privacy:focus-visible {
+    text-decoration: underline;
+}

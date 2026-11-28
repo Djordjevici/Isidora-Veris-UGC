@@ -383,6 +383,20 @@
     cursor: not-allowed;
     transform: none;
 }
+.form-privacy-note {
+    font-family: CormorantGaramond, serif;
+    font-size: 0.9em;
+    color: #745852;
+    margin: 8px 0 0;
+    text-align: center;
+}
+.form-privacy-note a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+.form-privacy-note a:hover {
+    color: #3a2a18;
+}
 .expand-form-message {
     font-family: CormorantGaramond, serif;
     font-size: 0.95em;
