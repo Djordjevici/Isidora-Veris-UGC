@@ -1,0 +1,138 @@
+/* =========================================================
+   POLITIKA PRIVATNOSTI (privatnost.html)
+   Isti brend fontovi i boje kao glavni sajt.
+   ========================================================= */
+
+:root {
+    --pv-bg: #faf9f8;
+    --pv-card: #f4eade;
+    --pv-text: #3a2a18;
+    --pv-soft: #745852;
+    --pv-line: #e3d3c2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.privacy_page {
+    margin: 0;
+    background: var(--pv-bg);
+    color: var(--pv-text);
+    font-family: CormorantGaramond, Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.privacy_top {
+    background: var(--pv-card);
+    border-bottom: 1px solid var(--pv-line);
+}
+
+.privacy_top_inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.privacy_brand {
+    font-family: TheSeasonsBold, serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: var(--pv-text);
+    text-decoration: none;
+}
+
+.privacy_back {
+    font-size: 1.05rem;
+    color: var(--pv-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.privacy_back:hover,
+.privacy_back:focus-visible {
+    border-bottom-color: var(--pv-soft);
+}
+
+.privacy_main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 70px;
+}
+
+.privacy_main h1 {
+    font-family: TheSeasonsBold, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
+    line-height: 1.15;
+    margin: 0 0 8px;
+    color: var(--pv-text);
+}
+
+.privacy_updated {
+    margin: 0 0 28px;
+    color: var(--pv-soft);
+    font-style: italic;
+}
+
+.privacy_main h2 {
+    font-family: TheSeasonsBold, serif;
+    font-weight: 400;
+    font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+    margin: 38px 0 8px;
+    color: var(--pv-soft);
+}
+
+.privacy_main p {
+    margin: 0 0 14px;
+}
+
+.privacy_main ul {
+    margin: 0 0 14px;
+    padding-left: 1.3em;
+}
+
+.privacy_main li {
+    margin-bottom: 6px;
+}
+
+.privacy_main a {
+    color: var(--pv-soft);
+    text-underline-offset: 3px;
+}
+
+.privacy_main a:hover,
+.privacy_main a:focus-visible {
+    color: var(--pv-text);
+}
+
+.privacy_box {
+    background: var(--pv-card);
+    border: 1px solid var(--pv-line);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 0 0 14px;
+}
+
+.privacy_box p {
+    margin: 0 0 4px;
+}
+
+.privacy_box p:last-child {
+    margin-bottom: 0;
+}
+
+.privacy_footer {
+    border-top: 1px solid var(--pv-line);
+    padding: 22px 20px;
+    text-align: center;
+    color: var(--pv-soft);
+    font-size: 1rem;
+}
