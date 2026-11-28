@@ -13,5 +13,5 @@
  */
 window.SV_TRACKING = {
     metaPixelId: '',
-    ga4Id: ''
+    ga4Id: 'G-Q7H3MM9FSP'
 };

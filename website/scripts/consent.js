@@ -128,8 +128,8 @@
         banner.setAttribute('role', 'dialog');
         banner.setAttribute('aria-label', 'Kolačići');
         banner.innerHTML =
-            '<p class="cookie_text">Uz tvoju saglasnost koristimo kolačiće za merenje poseta i oglašavanje ' +
-            '(Google Analytics i Meta Pixel). Sajt radi isto i ako odbiješ. ' +
+            '<p class="cookie_text">Uz tvoju saglasnost koristimo kolačiće za ' + (META ? 'merenje poseta i oglašavanje' : 'merenje poseta') + ' ' +
+            '(' + [GA ? 'Google Analytics' : '', META ? 'Meta Pixel' : ''].filter(Boolean).join(' i ') + '). Sajt radi isto i ako odbiješ. ' +
             '<a href="privatnost.html#kolacici">Politika privatnosti</a></p>' +
             '<div class="cookie_actions">' +
             '<button type="button" class="cookie_btn cookie_btn_secondary" data-cookie="denied">Odbijam</button>' +
