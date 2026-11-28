@@ -6,6 +6,7 @@
  * Google Analytics se ucitavaju tek posle sto posetilac klikne "Prihvatam".
  *
  *   metaPixelId : Meta Events Manager -> Data sources -> Pixel ID (samo cifre)
+ *   clarityId   : Microsoft Clarity -> Settings -> Overview -> Project ID (kratak niz slova i cifara)
  *   ga4Id       : Google Analytics 4 -> Admin -> Data streams -> Measurement ID (G-XXXXXXXXXX)
  *
  * Posle upisa ID-jeva azuriraj politiku privatnosti ako koristis alat koji
@@ -13,5 +14,6 @@
  */
 window.SV_TRACKING = {
     metaPixelId: '',
-    ga4Id: 'G-Q7H3MM9FSP'
+    ga4Id: 'G-Q7H3MM9FSP',
+    clarityId: ''
 };

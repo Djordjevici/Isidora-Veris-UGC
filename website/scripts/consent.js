@@ -12,8 +12,9 @@
     var cfg = window.SV_TRACKING || {};
     var META = String(cfg.metaPixelId || '').trim();
     var GA = String(cfg.ga4Id || '').trim();
+    var CLARITY = String(cfg.clarityId || '').trim();
     var KEY = 'sv_cookie_consent_v1'; // vrednosti: 'granted' | 'denied'
-    var enabled = !!(META || GA);
+    var enabled = !!(META || GA || CLARITY);
     var loaded = false;
 
     // Bez konfiguracije svTrack je prazna funkcija, da pozivi iz drugih skripti ne puknu.
@@ -58,24 +59,37 @@
         window.fbq('track', 'PageView');
     }
 
+    function loadClarity() {
+        if (!CLARITY) return;
+        /* eslint-disable */
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', CLARITY);
+        /* eslint-enable */
+    }
+
     function startTracking() {
         if (loaded) return;
         loaded = true;
         loadGA();
         loadMeta();
+        loadClarity();
     }
 
     function stopTracking() {
         // Alati se ne mogu "ugasiti" u hodu, pa ih gasimo flagovima i brisemo njihove kolacice.
         if (GA) window['ga-disable-' + GA] = true;
         if (window.fbq) { try { window.fbq('consent', 'revoke'); } catch (e) { /* ignore */ } }
+        if (window.clarity) { try { window.clarity('stop'); } catch (e) { /* ignore */ } }
         var host = window.location.hostname;
         var parts = host.split('.');
         var domains = [host, '.' + host];
         if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
         document.cookie.split(';').forEach(function (c) {
             var name = c.split('=')[0].trim();
-            if (name === '_fbp' || name === '_fbc' || name.indexOf('_ga') === 0) {
+            if (name === '_fbp' || name === '_fbc' || name === '_clck' || name === '_clsk' || name === 'CLID' || name === 'MUID' || name.indexOf('_ga') === 0) {
                 domains.forEach(function (d) {
                     document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + d;
                 });
@@ -129,7 +143,7 @@
         banner.setAttribute('aria-label', 'Kolačići');
         banner.innerHTML =
             '<p class="cookie_text">Uz tvoju saglasnost koristimo kolačiće za ' + (META ? 'merenje poseta i oglašavanje' : 'merenje poseta') + ' ' +
-            '(' + [GA ? 'Google Analytics' : '', META ? 'Meta Pixel' : ''].filter(Boolean).join(' i ') + '). Sajt radi isto i ako odbiješ. ' +
+            '(' + [GA ? 'Google Analytics' : '', CLARITY ? 'Microsoft Clarity' : '', META ? 'Meta Pixel' : ''].filter(Boolean).join(', ') + '). Sajt radi isto i ako odbiješ. ' +
             '<a href="privatnost.html#kolacici">Politika privatnosti</a></p>' +
             '<div class="cookie_actions">' +
             '<button type="button" class="cookie_btn cookie_btn_secondary" data-cookie="denied">Odbijam</button>' +
