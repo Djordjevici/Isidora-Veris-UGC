@@ -232,6 +232,7 @@ nav .menu .site_title p:nth-child(2) {
         transition: 0.3s all;
     }
     nav .menu li a {
+        font-family: TheSeasonsBold, serif;
         font-size: 15pt;
         text-decoration: none;
         color: black;
