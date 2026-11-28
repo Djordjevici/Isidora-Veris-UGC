@@ -252,6 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         messageEl.textContent = 'Hvala! Proverite email — stiže detaljan opis i sledeći koraci.';
                         messageEl.style.color = 'green';
                     }
+                    document.dispatchEvent(new CustomEvent('sv:lead', { detail: { service } }));
                     form.reset();
                     turnstile.reset(turnstileWidget);
                 } else {
