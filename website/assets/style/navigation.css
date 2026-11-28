@@ -138,7 +138,7 @@ nav .menu .site_title p:nth-child(2) {
 #burger_menu li a {
     text-decoration: none;
     color: #57432a;
-    font-family: TheSeassonsBold;
+    font-family: TheSeasonsBold, serif;
     font-size: 14pt;
     cursor: pointer;
     padding: 5px;
