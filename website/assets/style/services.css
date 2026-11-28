@@ -9,7 +9,7 @@
 }
 
 /* ---------- NASLOV + PODNASLOV ---------- */
-.services h1.title {
+.services .title {
     font-size: 36pt;
     font-family: RomateHood;
     font-weight: 600;
@@ -19,7 +19,7 @@
     line-height: 1.1;
 }
 /* mali zlatni ukras ispod naslova */
-.services h1.title::after {
+.services .title::after {
     content: "";
     display: block;
     width: 100px;
@@ -777,7 +777,7 @@
     .services {
         padding: 50px 24px 60px;
     }
-    .services h1.title {
+    .services .title {
         font-size: 42pt;
     }
     .services_subtitle {
@@ -853,3 +853,10 @@
         transform: none !important;
     }
 }
+.service-card-more {
+    margin-top: 10px;
+    font-size: 0.95em;
+    color: #7b6b61;
+    text-decoration: underline;
+}
+.service-card-more:hover { color: #57432a; }

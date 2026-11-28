@@ -1,0 +1,12 @@
+.sp_main{max-width:720px;margin:0 auto;padding:30px 20px 60px}
+.sp_crumbs{font-size:.9rem;color:#7b6b61;margin-bottom:18px}
+.sp_crumbs a{color:#7b6b61}
+.sp_box{display:block;max-width:none}
+.sp_box .service-card{animation:none}
+.sp_cta{text-align:center;margin:28px 0}
+.sp_cta a.thanks_btn{color:#fff}
+.sp_more{text-align:center;color:#7b6b61}
+.sp_more ul{list-style:none;padding:0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.sp_more a{color:#57432a;text-decoration:underline}
+.sp_cta a.sp_btn{display:inline-block;padding:14px 34px;border-radius:999px;background:#7a5a4d;color:#fff;text-decoration:none;font-family:TheSeasonsBold,serif;font-size:1.05rem}
+.sp_cta a.sp_btn:hover{background:#5f443a}

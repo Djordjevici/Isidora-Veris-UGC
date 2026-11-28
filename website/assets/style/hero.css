@@ -84,6 +84,7 @@ body {
 }
 
 .hero .hero_text_box .hero_hook {
+    font-weight: normal;
     font-family: TheSeasonsBold, serif;
     font-size: clamp(15pt, 5.5vw, 20pt);
     text-align: center;
