@@ -9,7 +9,7 @@
 }
 
 /* ---------- NASLOV + PODNASLOV ---------- */
-.services h1.title {
+.services .title {
     font-size: 36pt;
     font-family: RomateHood;
     font-weight: 600;
@@ -19,7 +19,7 @@
     line-height: 1.1;
 }
 /* mali zlatni ukras ispod naslova */
-.services h1.title::after {
+.services .title::after {
     content: "";
     display: block;
     width: 100px;
@@ -219,7 +219,7 @@
 .package-detail {
     font-family: CormorantGaramond, serif;
     font-size: 0.92em;
-    color: #9a8a7e;
+    color: #6f5f54;
     margin-left: 15px;
     margin-bottom: 2px;
 }
@@ -248,7 +248,7 @@
 }
 .tier-tag {
     font-weight: 400;
-    color: #9a8a7e;
+    color: #6f5f54;
     font-size: 0.9em;
 }
 .tier-list {
@@ -360,7 +360,7 @@
 }
 .expand-input::placeholder {
     font-family: CormorantGaramond, serif;
-    color: #b3a294;
+    color: #7b6b61;
 }
 .expand-submit {
     padding: 12px 32px;
@@ -383,6 +383,20 @@
     cursor: not-allowed;
     transform: none;
 }
+.form-privacy-note {
+    font-family: CormorantGaramond, serif;
+    font-size: 0.9em;
+    color: #745852;
+    margin: 8px 0 0;
+    text-align: center;
+}
+.form-privacy-note a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+.form-privacy-note a:hover {
+    color: #3a2a18;
+}
 .expand-form-message {
     font-family: CormorantGaramond, serif;
     font-size: 0.95em;
@@ -394,7 +408,7 @@
 .service-card-footnote {
     font-family: CormorantGaramond, serif;
     font-size: 0.85em;
-    color: #b3a294;
+    color: #7b6b61;
     letter-spacing: 0.02em;
 }
 
@@ -433,7 +447,7 @@
     background: none;
     border: none;
     font-size: 1.2em;
-    color: #9a8a7e;
+    color: #6f5f54;
     cursor: pointer;
     padding: 4px 8px;
     transition: color 0.2s ease;
@@ -495,7 +509,7 @@
 .trust-sub {
     font-family: CormorantGaramond, serif;
     font-size: 0.82em;
-    color: #b3a294;
+    color: #7b6b61;
 }
 
 /* ============================================================
@@ -620,7 +634,7 @@
 }
 .lead_form .emailInput::placeholder {
     font-family: CormorantGaramond, serif;
-    color: #b3a294;
+    color: #7b6b61;
 }
 .lead_form button[type="submit"] {
     padding: 14px 36px;
@@ -732,7 +746,7 @@
     border-color: rgba(212, 184, 150, 0.5);
     color: #57432a;
 }
-.service-card--premium .expand-input::placeholder { color: #b3a294; }
+.service-card--premium .expand-input::placeholder { color: #7b6b61; }
 .service-card--premium .expand-input:focus { border-color: #d4b896; }
 .service-card--premium .expand-submit {
     background: #d4b896;
@@ -763,7 +777,7 @@
     .services {
         padding: 50px 24px 60px;
     }
-    .services h1.title {
+    .services .title {
         font-size: 42pt;
     }
     .services_subtitle {
@@ -839,3 +853,10 @@
         transform: none !important;
     }
 }
+.service-card-more {
+    margin-top: 10px;
+    font-size: 0.95em;
+    color: #7b6b61;
+    text-decoration: underline;
+}
+.service-card-more:hover { color: #57432a; }

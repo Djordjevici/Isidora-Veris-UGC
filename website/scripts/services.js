@@ -107,6 +107,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    /* ===== LINKOVI KOJI OTVARAJU FORMU (npr. "Pošalji upit" u FAQ-u) =====
+       href="#services" ostaje kao rezerva ako JS ne radi. Ako je forma vec
+       otvorena, samo je dovedi u kadar (ne zatvaraj je). */
+    document.querySelectorAll('[data-open-service]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            const service = link.getAttribute('data-open-service');
+            const btn = document.querySelector(`.service-card-cta[data-target="expand-${service}"]`);
+            if (!btn) return; // nema kartice -> default skok na #services
+
+            e.preventDefault();
+            const expandEl = document.getElementById(`expand-${service}`);
+            const alreadyOpen = isDesktop()
+                ? (activeDesktopService === service && desktopPanel && desktopPanel.classList.contains('open'))
+                : (expandEl && expandEl.classList.contains('open'));
+
+            if (!alreadyOpen) {
+                btn.click();
+            } else if (isDesktop()) {
+                scrollDesktopPanel(desktopPanel);
+            } else {
+                scrollMobileCard(btn.closest('.service-card'));
+            }
+        });
+    });
+
     /* ===== MOBILE: inline expand ===== */
     function handleMobileExpand(btn, targetId) {
         const expandEl = document.getElementById(targetId);
@@ -227,8 +252,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         messageEl.textContent = 'Hvala! Proverite email — stiže detaljan opis i sledeći koraci.';
                         messageEl.style.color = 'green';
                     }
+                    document.dispatchEvent(new CustomEvent('sv:lead', { detail: { service } }));
                     form.reset();
                     turnstile.reset(turnstileWidget);
+                    // Kratka pauza da se Lead dogadjaj posalje pre prelaska na stranicu zahvalnosti
+                    setTimeout(() => { window.location.href = 'hvala.html'; }, 700);
                 } else {
                     if (messageEl) {
                         messageEl.textContent = data.message || 'Došlo je do greške.';

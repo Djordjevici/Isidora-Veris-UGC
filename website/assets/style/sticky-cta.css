@@ -1,0 +1,50 @@
+/* =========================================================
+   LEPLJIVO DUGME "Posalji upit" (samo telefon)
+   Ostavlja mesta za dugme "nazad na vrh" desno.
+   ========================================================= */
+
+.sticky_cta {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    .sticky_cta {
+        display: block;
+        position: fixed;
+        left: 14px;
+        bottom: 14px;
+        width: calc(100% - 28px - 76px);
+        z-index: 900;
+        padding: 14px 18px;
+        border-radius: 999px;
+        background: #745852;
+        color: #fff;
+        text-align: center;
+        text-decoration: none;
+        font-family: CormorantGaramond, Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        box-shadow: 0 8px 22px rgba(58, 42, 24, 0.28);
+        transform: translateY(140%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .sticky_cta.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* dok je baner za kolacice na ekranu, dugme ne smeta */
+    body:has(.cookie_banner) .sticky_cta {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticky_cta {
+        transition: none;
+    }
+}

@@ -138,7 +138,7 @@ nav .menu .site_title p:nth-child(2) {
 #burger_menu li a {
     text-decoration: none;
     color: #57432a;
-    font-family: TheSeassonsBold;
+    font-family: TheSeasonsBold, serif;
     font-size: 14pt;
     cursor: pointer;
     padding: 5px;
@@ -222,6 +222,7 @@ nav .menu .site_title p:nth-child(2) {
     }
 
     nav .menu li:nth-child(1) p {
+        font-family: TheSeasonsBold, serif;
         background-color: transparent;
         text-align: center;
         font-size: 24pt;
@@ -232,6 +233,7 @@ nav .menu .site_title p:nth-child(2) {
         transition: 0.3s all;
     }
     nav .menu li a {
+        font-family: TheSeasonsBold, serif;
         font-size: 15pt;
         text-decoration: none;
         color: black;

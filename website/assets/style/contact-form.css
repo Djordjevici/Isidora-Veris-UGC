@@ -1,0 +1,152 @@
+/* ============================================================
+   KONTAKT FORMA (futer #contact)
+   ============================================================ */
+#contact .footer_text { max-width: 560px; width: 100%; padding: 0 18px; box-sizing: border-box; }
+
+.cf_card {
+    position: relative;
+    margin-top: 26px;
+    padding: 26px 20px 22px;
+    background: #fffdfb;
+    border: 1px solid #ead9cb;
+    border-radius: 22px;
+    box-shadow: 0 18px 50px rgba(116, 88, 82, 0.16), 0 2px 6px rgba(116, 88, 82, 0.06);
+    text-align: left;
+}
+.cf_card::before {
+    content: "";
+    position: absolute;
+    left: 24px; right: 24px; top: -1px; height: 3px;
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(90deg, #d6bdae, #c4a57a, #d6bdae);
+}
+
+.cf_form { display: flex; flex-direction: column; gap: 14px; }
+.cf_form[hidden], .cf_success[hidden] { display: none; }
+.cf_row { display: grid; grid-template-columns: 1fr; gap: 14px; }
+
+/* plutajuće labele */
+.cf_field { position: relative; }
+.cf_field input,
+.cf_field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px 16px 8px;
+    font-family: CormorantGaramond, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #3a2a18;
+    background: #faf4ee;
+    border: 1.5px solid #e6d5c7;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    resize: vertical;
+}
+.cf_field textarea { min-height: 130px; line-height: 1.45; }
+.cf_field label {
+    position: absolute;
+    left: 17px; top: 17px;
+    font-family: CormorantGaramond, serif;
+    font-size: 1.1rem;
+    color: #6f5f54;
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform .18s ease, color .18s ease;
+}
+.cf_field input:focus,
+.cf_field textarea:focus {
+    background: #fff;
+    border-color: #a07d6b;
+    box-shadow: 0 0 0 4px rgba(214, 189, 174, 0.45);
+}
+.cf_field input:focus + label,
+.cf_field input:not(:placeholder-shown) + label,
+.cf_field textarea:focus + label,
+.cf_field textarea:not(:placeholder-shown) + label {
+    transform: translateY(-11px) scale(.76);
+    color: #7a5a4d;
+}
+.cf_field.cf_invalid input,
+.cf_field.cf_invalid textarea { border-color: #b3402f; box-shadow: 0 0 0 4px rgba(179, 64, 47, .12); }
+
+/* izbor teme */
+.cf_topics { border: 0; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cf_topics legend {
+    padding: 0; margin-bottom: 8px;
+    font-family: TheSeasonsBold, serif; font-size: 1rem; color: #745852;
+}
+.cf_chip { position: relative; cursor: pointer; }
+.cf_chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.cf_chip span {
+    display: inline-block;
+    padding: 9px 16px;
+    font-family: CormorantGaramond, serif; font-size: 1.05rem; font-weight: 600;
+    color: #5e4c3a;
+    background: #faf4ee;
+    border: 1.5px solid #e6d5c7;
+    border-radius: 999px;
+    transition: all .18s ease;
+}
+.cf_chip:hover span { border-color: #c4a57a; }
+.cf_chip input:checked + span { background: #7a5a4d; border-color: #7a5a4d; color: #fff; }
+.cf_chip input:focus-visible + span { outline: 3px solid #c4a57a; outline-offset: 2px; }
+
+.cf_hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.cf_submit {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 4px;
+    padding: 16px 28px;
+    font-family: TheSeasonsBold, serif; font-size: 1.1rem; letter-spacing: 1.5px;
+    color: #fff;
+    background: linear-gradient(135deg, #8a665a, #6b4b41);
+    border: 0; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(107, 75, 65, .3);
+    transition: transform .2s ease, box-shadow .2s ease, opacity .2s;
+}
+.cf_submit:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(107, 75, 65, .38); }
+.cf_submit:hover svg { transform: translateX(3px) rotate(-8deg); }
+.cf_submit svg { transition: transform .2s ease; }
+.cf_submit:disabled { opacity: .65; cursor: progress; transform: none; }
+.cf_submit:focus-visible { outline: 3px solid #c4a57a; outline-offset: 3px; }
+
+.cf_status { min-height: 1.2em; margin: 0; font-family: CormorantGaramond, serif; font-size: 1.05rem; font-weight: 700; color: #9b2f20; text-align: center; }
+.cf_note { margin: 0; font-family: CormorantGaramond, serif; font-size: .95rem; color: #6f5f54; text-align: center; }
+.cf_note a { color: #5e4c3a; text-decoration: underline; }
+
+.cf_direct { margin: 16px 0 0; font-family: CormorantGaramond, serif; font-size: 1.05rem; color: #745852; text-align: center; }
+.cf_direct a { color: #5e4c3a; text-decoration: underline; }
+
+/* uspeh */
+.cf_success { text-align: center; padding: 26px 8px 18px; outline: none; animation: cfPop .45s cubic-bezier(.2,.9,.3,1.2); }
+.cf_success_icon {
+    width: 72px; height: 72px; margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: #7a5a4d; background: #ede1d3; border-radius: 50%;
+}
+.cf_success h3 { margin: 0 0 8px; font-family: RomateHood, serif; font-size: 2.3rem; color: #57432a; font-weight: 600; }
+.cf_success p { margin: 0 0 18px; font-family: CormorantGaramond, serif; font-size: 1.2rem; color: #5e4c3a; }
+.cf_again { padding: 10px 22px; font-family: CormorantGaramond, serif; font-size: 1.05rem; font-weight: 700; color: #5e4c3a; background: transparent; border: 1.5px solid #c4a57a; border-radius: 999px; cursor: pointer; }
+.cf_again:hover { background: #f4eade; }
+@keyframes cfPop { from { opacity: 0; transform: scale(.94) translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 560px) {
+    .cf_card { padding: 30px 28px 24px; }
+    .cf_row { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    #contact .footer_text { max-width: 640px; }
+}
+@media (min-width: 1024px) {
+    #contact .footer_text { flex: 1 1 560px; max-width: 640px; padding: 0 0 50px; }
+    .cf_direct { text-align: left; }
+}
+@media (min-width: 1600px) {
+    #contact .footer_text { flex: 1 1 640px; max-width: 720px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cf_success { animation: none; }
+    .cf_submit, .cf_submit svg, .cf_field label { transition: none; }
+}
+@media (max-width: 1023.98px) { #contact .footer_text p.footer_script { text-align: center; } }

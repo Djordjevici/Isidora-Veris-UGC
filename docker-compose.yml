@@ -38,6 +38,7 @@ services:
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?Set TURNSTILE_SECRET_KEY in Coolify}
       EMAIL_FROM: ${EMAIL_FROM:-Isidora Veris <info@isidoraverisugc.com>}
       NOTIFICATION_EMAIL: ${NOTIFICATION_EMAIL:-info@isidoraverisugc.com}
+      CONTACT_PUSH_URL: ${CONTACT_PUSH_URL:-}
       LEGACY_MONGODB_URI: ${LEGACY_MONGODB_URI:-}
     depends_on:
       mysql:

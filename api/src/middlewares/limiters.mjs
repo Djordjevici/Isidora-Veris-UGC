@@ -17,6 +17,13 @@ export function createLimiters() {
     const common = { standardHeaders: true, legacyHeaders: false };
 
     return {
+        contactLimiter: rateLimit({
+            ...common,
+            windowMs: 60 * 60 * 1000,
+            max: 5,
+            keyGenerator: (request) => ipKeyGenerator(request.ip),
+            message: { message: 'Previše poruka, pokušaj ponovo za sat vremena.' },
+        }),
         verificationLimiter: rateLimit({
             ...common,
             windowMs: 10 * 60 * 1000,

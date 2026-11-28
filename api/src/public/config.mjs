@@ -19,5 +19,6 @@ export function loadConfig(env = process.env) {
         resendApiKey: requiredEnv(env, 'RESEND_API_KEY'),
         emailFrom: env.EMAIL_FROM || 'Isidora Veris <info@isidoraverisugc.com>',
         notificationEmail: env.NOTIFICATION_EMAIL || 'info@isidoraverisugc.com',
+        pushUrl: env.CONTACT_PUSH_URL?.trim() || '',
     };
 }

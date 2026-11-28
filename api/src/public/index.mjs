@@ -19,12 +19,14 @@ const emailService = createEmailService({
     apiKey: config.resendApiKey,
     from: config.emailFrom,
     notificationEmail: config.notificationEmail,
+    pushUrl: config.pushUrl,
 });
 const subscriptionService = createSubscriptionService({ repository, emailService });
 
 const app = createApp({
     repository,
     subscriptionService,
+    emailService,
     verifyTurnstile: createTurnstileVerifier(config.turnstileSecret),
     allowedOrigins: config.allowedOrigins,
     trustProxy: config.trustProxy,
