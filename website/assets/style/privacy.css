@@ -152,3 +152,64 @@ body.privacy_page {
 .privacy_cookies[hidden] {
     display: none;
 }
+
+/* ===== Stranica zahvalnosti (hvala.html) ===== */
+.thanks_main {
+    text-align: center;
+}
+
+.thanks_lead {
+    font-size: 1.3rem;
+}
+
+.thanks_actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.thanks_btn {
+    display: inline-block;
+    padding: 11px 26px;
+    border-radius: 999px;
+    border: 2px solid var(--pv-soft);
+    background: var(--pv-soft);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.thanks_btn:hover,
+.thanks_btn:focus-visible {
+    background: var(--pv-text);
+    border-color: var(--pv-text);
+}
+
+.thanks_btn_alt {
+    background: transparent;
+    color: var(--pv-soft);
+}
+
+.thanks_btn_alt:hover,
+.thanks_btn_alt:focus-visible {
+    background: var(--pv-soft);
+    border-color: var(--pv-soft);
+    color: #fff;
+}
+
+.privacy_main a.thanks_btn {
+    color: #fff;
+    text-decoration: none;
+}
+
+.privacy_main a.thanks_btn_alt {
+    color: var(--pv-soft);
+}
+
+.privacy_main a.thanks_btn_alt:hover,
+.privacy_main a.thanks_btn_alt:focus-visible {
+    color: #fff;
+}

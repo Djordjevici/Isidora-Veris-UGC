@@ -255,6 +255,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.dispatchEvent(new CustomEvent('sv:lead', { detail: { service } }));
                     form.reset();
                     turnstile.reset(turnstileWidget);
+                    // Kratka pauza da se Lead dogadjaj posalje pre prelaska na stranicu zahvalnosti
+                    setTimeout(() => { window.location.href = 'hvala.html'; }, 700);
                 } else {
                     if (messageEl) {
                         messageEl.textContent = data.message || 'Došlo je do greške.';
