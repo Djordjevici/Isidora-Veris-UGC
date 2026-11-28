@@ -17,6 +17,7 @@
 
     <link rel="stylesheet" href="assets/style/fonts.css"/>
     <link rel="stylesheet" href="assets/style/privacy.css"/>
+    <link rel="stylesheet" href="assets/style/consent.css"/>
 </head>
 <body class="privacy_page">
 
@@ -98,7 +99,7 @@
         mere zaštite predviđene zakonom.
     </p>
 
-    <h2>6. Kolačići i praćenje</h2>
+    <h2 id="kolacici">6. Kolačići i praćenje</h2>
     <p>
         Sajt sam po sebi ne koristi kolačiće za analitiku ni za oglašavanje. Servis za zaštitu od bot napada
         (Cloudflare Turnstile) može koristiti tehničke mehanizme koji su neophodni za njegov rad. Ako u
@@ -143,7 +144,11 @@
 
 <footer class="privacy_footer">
     © 2026 Studio Veriš. Sva prava zadržana.
+    <button type="button" class="privacy_cookies" data-cookie-settings hidden>Podešavanja kolačića</button>
 </footer>
+
+<script src="scripts/tracking-config.js" defer></script>
+<script src="scripts/consent.js" defer></script>
 
 </body>
 </html>

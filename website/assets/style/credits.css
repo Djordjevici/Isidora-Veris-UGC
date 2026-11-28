@@ -37,3 +37,22 @@ a.credits_privacy:hover,
 a.credits_privacy:focus-visible {
     text-decoration: underline;
 }
+
+button.credits_cookies {
+    display: block;
+    margin: 6px auto 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-family: CormorantGaramond;
+    font-size: 0.95em;
+    color: #fff;
+}
+button.credits_cookies[hidden] {
+    display: none;
+}
+button.credits_cookies:hover,
+button.credits_cookies:focus-visible {
+    text-decoration: underline;
+}

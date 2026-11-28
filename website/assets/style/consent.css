@@ -1,0 +1,94 @@
+/* =========================================================
+   BANER ZA KOLACICE (prikazuje se samo kada je pracenje podeseno
+   u scripts/tracking-config.js)
+   ========================================================= */
+
+.cookie_banner {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9999;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f4eade;
+    color: #3a2a18;
+    border: 1px solid #e3d3c2;
+    border-radius: 14px;
+    box-shadow: 0 10px 34px rgba(58, 42, 24, 0.18);
+    font-family: CormorantGaramond, Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.45;
+}
+
+.cookie_text {
+    margin: 0;
+}
+
+.cookie_text a {
+    color: #745852;
+    text-underline-offset: 3px;
+}
+
+.cookie_actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* Oba dugmeta su iste velicine i istog "tezine", da odbijanje bude jednako lako kao prihvatanje */
+.cookie_btn {
+    flex: 1 1 0;
+    min-width: 110px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: CormorantGaramond, Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.cookie_btn_primary {
+    background: #745852;
+    color: #fff;
+    border: 2px solid #745852;
+}
+
+.cookie_btn_primary:hover,
+.cookie_btn_primary:focus-visible {
+    background: #3a2a18;
+    border-color: #3a2a18;
+}
+
+.cookie_btn_secondary {
+    background: transparent;
+    color: #745852;
+    border: 2px solid #745852;
+}
+
+.cookie_btn_secondary:hover,
+.cookie_btn_secondary:focus-visible {
+    background: #745852;
+    color: #fff;
+}
+
+@media (min-width: 640px) {
+    .cookie_banner {
+        flex-direction: row;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .cookie_actions {
+        flex: 0 0 auto;
+    }
+
+    .cookie_btn {
+        flex: 0 0 auto;
+    }
+}
