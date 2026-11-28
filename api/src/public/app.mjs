@@ -1,4 +1,5 @@
 import express from 'express';
+import { parseContactMessage } from '../domain/contact.mjs';
 import { isValidService, VALID_SERVICES } from '../domain/services.mjs';
 import { isValidEmail, normalizeEmail } from '../domain/subscriber.mjs';
 import { errorHandler, notFound } from '../http/errors.mjs';
@@ -67,12 +68,13 @@ function createVerifyRequest(verifyTurnstile) {
 export function createApp({
     repository,
     subscriptionService,
+    emailService,
     verifyTurnstile,
     allowedOrigins,
     trustProxy = 1,
 }) {
     const app = express();
-    const { verificationLimiter, ipServiceLimiter, ipTotalLimiter } = createLimiters();
+    const { verificationLimiter, ipServiceLimiter, ipTotalLimiter, contactLimiter } = createLimiters();
 
     app.disable('x-powered-by');
     app.set('trust proxy', trustProxy);
@@ -97,6 +99,29 @@ export function createApp({
                         message: 'Već ste prijavljeni za ovu uslugu.',
                     });
                 }
+                response.status(200).json({ message: 'OK' });
+            } catch (error) {
+                next(error);
+            }
+        },
+    );
+
+    app.post(
+        '/api/contact',
+        contactLimiter,
+        (request, response, next) => {
+            const parsed = parseContactMessage(request.body);
+            if (parsed.spam) return response.status(200).json({ message: 'OK' });
+            if (parsed.error) {
+                return response.status(parsed.status ?? 400).json({ message: parsed.error });
+            }
+            request.contact = parsed.value;
+            next();
+        },
+        createVerifyRequest(verifyTurnstile),
+        async (request, response, next) => {
+            try {
+                await emailService.sendContactMessage(request.contact);
                 response.status(200).json({ message: 'OK' });
             } catch (error) {
                 next(error);

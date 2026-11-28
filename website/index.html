@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="assets/style/comments.css"/>
     <link rel="stylesheet" href="assets/style/about_me.css"/>
     <link rel="stylesheet" href="assets/style/footer.css"/>
+    <link rel="stylesheet" href="assets/style/contact-form.css"/>
     <link rel="stylesheet" href="assets/style/site-footer.css"/>
     <link rel="stylesheet" href="assets/style/sticky-cta.css"/>
     <link rel="stylesheet" href="assets/style/consent.css"/>
@@ -1709,40 +1710,52 @@
 <footer id="contact">
     <div class="footer_inner">
         <div class="footer_text">
-            <h2>SPREMNI DA KREIRAMO SADRŽAJ KOJI ĆE IZDVOJITI VAŠ BREND ?</h2>
+            <h2>SPREMNI DA KREIRAMO SADRŽAJ KOJI ĆE IZDVOJITI TVOJ BREND ?</h2>
             <p class="footer_script">javite se</p>
-            <p class="footer_desc">Pošaljite mi nekoliko informacija o svom brendu, proizvodu ili usluzi, kao i paketu koji vas zanima.</p>
-            <p class="footer_desc italic">.. a ja ću se potruditi da vizuelno, kreativno i na najlepši mogući način predstavim to što radite.</p>
+            <p class="footer_desc">Napiši mi nekoliko informacija o svom brendu, proizvodu ili usluzi, kao i paketu koji te zanima.</p>
+            <p class="footer_desc italic">.. a ja ću se potruditi da vizuelno, kreativno i na najlepši mogući način predstavim to što radiš.</p>
 
-            <a class="footer_icons" href="mailto:info@isidoraverisugc.com">
-                <p class="email">info@isidoraverisugc.com</p>
-                <div class="icons">
-                    <div class="arrow-container">
-                        <svg
-                                class="arrow-svg"
-                                viewBox="0 -40 700 420"
-                                fill="none"
-                                stroke="#d6bdae"
-                                stroke-width="30"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                        >
-                            <path id="arrowBody"
-                                  d="
-                                    M30 -20
-                                    C-10 190, 100 230, 185 255
-                                    C320 280, 390 170, 280 110
-                                    C180 60, 150 210, 330 305
-                                    C470 380, 610 340, 660 300
-                                  "
-                            />
-                            <path id="arrowHead1" d="M660 300 L615 280" />
-                            <path id="arrowHead2" d="M660 300 L639 360" />
-                        </svg>
+            <div class="cf_card" id="kontakt-forma">
+                <form class="cf_form" id="contactForm" novalidate>
+                    <div class="cf_row">
+                        <div class="cf_field">
+                            <input id="cf-name" name="name" type="text" placeholder=" " autocomplete="name" maxlength="120" required>
+                            <label for="cf-name">Ime i prezime</label>
+                        </div>
+                        <div class="cf_field">
+                            <input id="cf-email" name="email" type="email" placeholder=" " autocomplete="email" maxlength="320" required>
+                            <label for="cf-email">Email</label>
+                        </div>
                     </div>
-                    <img id="mailIconFooter" src="assets/mail_handwritten.webp" alt="">
+                    <div class="cf_field">
+                        <input id="cf-brand" name="brand" type="text" placeholder=" " autocomplete="organization" maxlength="160">
+                        <label for="cf-brand">Brend ili sajt (nije obavezno)</label>
+                    </div>
+                    <fieldset class="cf_topics">
+                        <legend>Šta te zanima?</legend>
+                        <label class="cf_chip"><input type="radio" name="topic" value="izrada-reklama"><span>Izrada reklama</span></label>
+                        <label class="cf_chip"><input type="radio" name="topic" value="konsultacije"><span>Konsultacije</span></label>
+                        <label class="cf_chip"><input type="radio" name="topic" value="creative-partner"><span>Creative Partner</span></label>
+                        <label class="cf_chip"><input type="radio" name="topic" value="nesigurno" checked><span>Ne znam još</span></label>
+                    </fieldset>
+                    <div class="cf_field cf_field_area">
+                        <textarea id="cf-message" name="message" rows="5" placeholder=" " maxlength="3000" required></textarea>
+                        <label for="cf-message">Ispričaj mi o brendu i šta ti treba</label>
+                    </div>
+                    <input class="cf_hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAADAPXg_XGdPminYh" data-appearance="interaction-only" data-execution="execute"></div>
+                    <button type="submit" class="cf_submit"><span>Pošalji poruku</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3L3 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+                    <p class="cf_status" role="status" aria-live="polite"></p>
+                    <p class="cf_note">Slanjem poruke prihvataš <a href="privatnost.html">politiku privatnosti</a>.</p>
+                </form>
+                <div class="cf_success" hidden tabindex="-1">
+                    <div class="cf_success_icon" aria-hidden="true">♡</div>
+                    <h3>Poruka je stigla!</h3>
+                    <p>Hvala ti, javljam ti se na email koji si ostavio/la.</p>
+                    <button type="button" class="cf_again">Pošalji još jednu poruku</button>
                 </div>
-            </a>
+            </div>
+            <p class="cf_direct">Ili piši direktno: <a href="mailto:info@isidoraverisugc.com">info@isidoraverisugc.com</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/isidoraverisugc/" target="_blank" rel="noopener">Instagram</a></p>
         </div>
         <img class="footer_img" src="assets/footer.webp" alt="Isidora Veriš" loading="lazy">
     </div>
@@ -1804,7 +1817,7 @@
 <script src="scripts/about_me.js" defer></script>
 <script src="scripts/clients.js" defer></script>
 <script src="scripts/services.js" defer></script>
-<script src="scripts/footer.js" defer></script>
+<script src="scripts/contact.js" defer></script>
 <script src="scripts/faq.js" defer></script>
 </body>
 </html>
